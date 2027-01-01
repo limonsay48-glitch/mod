@@ -1,0 +1,15 @@
+{
+ "item.superiorsuit.nano_core": "Ядро симбиот-металла",
+ "item.superiorsuit.extremis": "Extremis 3.0",
+ "item.superiorsuit.helmet": "Шлем Superior",
+ "item.superiorsuit.chestplate": "Нагрудник Superior",
+ "item.superiorsuit.leggings": "Поножи Superior",
+ "item.superiorsuit.boots": "Ботинки Superior",
+ "category.superiorsuit": "Superior Suit",
+ "key.superiorsuit.toggle": "Надеть / снять",
+ "key.superiorsuit.repulsor": "Репульсор",
+ "key.superiorsuit.unibeam": "Юнибим",
+ "key.superiorsuit.faceplate": "Открыть лицо",
+ "message.superiorsuit.slots": "Освободите слоты брони",
+ "message.superiorsuit.energy": "Энергия: %s"
+}
