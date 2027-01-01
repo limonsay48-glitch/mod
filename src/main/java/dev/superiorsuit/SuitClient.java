@@ -10,12 +10,23 @@ import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
 
 public class SuitClient implements ClientModInitializer {
+    // id игрока -> до какого возраста держать позу стрельбы
+    public static final java.util.Map<Integer, Integer> SHOTS = new java.util.HashMap<>();
+
     @Override
     public void onInitializeClient() {
         KeyBinding[] keys = {
             key("toggle", GLFW.GLFW_KEY_G), key("repulsor", GLFW.GLFW_KEY_R),
             key("unibeam", GLFW.GLFW_KEY_V), key("faceplate", GLFW.GLFW_KEY_H)
         };
+        ClientPlayNetworking.registerGlobalReceiver(SuitMod.SHOT, (client, handler, buf, sender) -> {
+            int id = buf.readVarInt();
+            client.execute(() -> {
+                if (client.world == null) return;
+                var entity = client.world.getEntityById(id);
+                if (entity != null) SHOTS.put(id, entity.age + 10);
+            });
+        });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             for (int i = 0; i < keys.length; i++)
                 while (keys[i].wasPressed()) {

@@ -17,6 +17,7 @@ public class SuitMod implements ModInitializer {
     public static Config CONFIG;
     public static Item CORE, EXTREMIS, HELMET, CHEST, LEGS, BOOTS;
     public static final Identifier ACTION = id("action");
+    public static final Identifier SHOT = id("shot");
 
     public static Identifier id(String path) { return new Identifier("superiorsuit", path); }
 

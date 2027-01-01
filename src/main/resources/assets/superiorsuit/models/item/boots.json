@@ -1,6 +1,1 @@
-{
- "parent": "item/generated",
- "textures": {
-  "layer0": "minecraft:item/iron_boots"
- }
-}
+{"parent": "item/generated", "textures": {"layer0": "superiorsuit:item/boots"}}

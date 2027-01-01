@@ -1,6 +1,1 @@
-{
- "parent": "item/generated",
- "textures": {
-  "layer0": "minecraft:item/nether_star"
- }
-}
+{"parent": "item/generated", "textures": {"layer0": "superiorsuit:item/nano_core"}}

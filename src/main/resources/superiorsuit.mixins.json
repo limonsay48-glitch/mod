@@ -1,0 +1,1 @@
+{"required": true, "package": "dev.superiorsuit.mixin", "compatibilityLevel": "JAVA_17", "client": ["BipedModelMixin"], "injectors": {"defaultRequire": 1}}

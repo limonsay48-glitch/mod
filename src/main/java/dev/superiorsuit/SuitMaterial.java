@@ -15,7 +15,7 @@ public class SuitMaterial implements ArmorMaterial {
     public SoundEvent getEquipSound() { return SoundEvents.BLOCK_SLIME_BLOCK_PLACE; }
     public Ingredient getRepairIngredient() { return Ingredient.EMPTY; }
     // "iron" = временная ванильная текстура; замените на свою
-    public String getName() { return "iron"; }
+    public String getName() { return "superiorsuit"; }
     public float getToughness() { return 4; }
     public float getKnockbackResistance() { return 0.2f; }
 }

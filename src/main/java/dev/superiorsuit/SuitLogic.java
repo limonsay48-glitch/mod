@@ -1,5 +1,6 @@
 package dev.superiorsuit;
 
+import net.fabricmc.fabric.api.networking.v1.*;
 import net.minecraft.enchantment.Enchantments;
 import net.minecraft.entity.*;
 import net.minecraft.entity.effect.*;
@@ -105,10 +106,25 @@ public class SuitLogic {
             if (t.damage(world.getDamageSources().playerAttack(p), damage) && t instanceof LivingEntity living)
                 living.takeKnockback(pierce ? 2 : 1, -dir.x, -dir.z);
         }
-        double length = start.distanceTo(end);
-        for (double d = 1; d < length; d += 0.5) {
-            Vec3d at = start.add(dir.multiply(d)).add(0, -0.3, 0);
-            world.spawnParticles(ParticleTypes.END_ROD, at.x, at.y, at.z, pierce ? 4 : 1, pierce ? 0.15 : 0, pierce ? 0.15 : 0, pierce ? 0.15 : 0, 0);
+        Vec3d origin = pierce ? p.getPos().add(0, 1.15, 0).add(dir.multiply(0.6))
+                : p.getPos().add(0, 1.2, 0).add(Vec3d.fromPolar(0, p.getYaw() + 90).multiply(0.4)).add(dir.multiply(0.7));
+        Vec3d line = end.subtract(origin);
+        var color = new DustParticleEffect(pierce ? new Vector3f(0.7f, 0.2f, 1f) : new Vector3f(1f, 0.65f, 0.1f), pierce ? 2.5f : 1.2f);
+        int steps = (int) (line.length() / 0.25);
+        double spread = pierce ? 0.15 : 0.02;
+        for (int i = 0; i <= steps; i++) {
+            Vec3d at = origin.add(line.multiply(i / (double) Math.max(1, steps)));
+            world.spawnParticles(color, at.x, at.y, at.z, pierce ? 6 : 2, spread, spread, spread, 0);
+            if (pierce && i % 4 == 0) world.spawnParticles(ParticleTypes.END_ROD, at.x, at.y, at.z, 1, 0.1, 0.1, 0.1, 0);
+        }
+        world.spawnParticles(ParticleTypes.EXPLOSION, end.x, end.y, end.z, 1, 0, 0, 0, 0);
+
+        Set<ServerPlayerEntity> viewers = new HashSet<>(PlayerLookup.tracking(p));
+        viewers.add(p);
+        for (ServerPlayerEntity viewer : viewers) {
+            var buf = PacketByteBufs.create();
+            buf.writeVarInt(p.getId());
+            ServerPlayNetworking.send(viewer, SuitMod.SHOT, buf);
         }
         sound(p, pierce ? SoundEvents.ENTITY_WARDEN_SONIC_BOOM : SoundEvents.ENTITY_BLAZE_SHOOT, pierce ? 1.4f : 1.8f);
     }
@@ -151,7 +167,7 @@ public class SuitLogic {
                 abilities.allowFlying = true;
                 p.sendAbilitiesUpdate();
             }
-            energy.merge(p.getUuid(), 0f, (a, b) -> Math.min(cfg.maxEnergy, a + cfg.energyRegen));
+            energy.put(p.getUuid(), Math.min(cfg.maxEnergy, energy.getOrDefault(p.getUuid(), cfg.maxEnergy) + cfg.energyRegen));
             if (p.server.getTicks() % 5 == 0) {
                 boolean rage = p.getHealth() <= cfg.rageHealth || p.hurtTime > 0;
                 var color = rage ? new Vector3f(1f, 0.05f, 0.05f) : new Vector3f(0.1f, 0.5f, 1f);

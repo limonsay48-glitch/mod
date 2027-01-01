@@ -1,0 +1,15 @@
+{
+ "item.superiorsuit.nano_core": "Symbiote Core",
+ "item.superiorsuit.extremis": "Extremis 3.0",
+ "item.superiorsuit.helmet": "Superior Helmet",
+ "item.superiorsuit.chestplate": "Superior Chestplate",
+ "item.superiorsuit.leggings": "Superior Leggings",
+ "item.superiorsuit.boots": "Superior Boots",
+ "category.superiorsuit": "Superior Suit",
+ "key.superiorsuit.toggle": "Suit up",
+ "key.superiorsuit.repulsor": "Repulsor",
+ "key.superiorsuit.unibeam": "Unibeam",
+ "key.superiorsuit.faceplate": "Faceplate",
+ "message.superiorsuit.slots": "Empty your armor slots",
+ "message.superiorsuit.energy": "Energy: %s"
+}
